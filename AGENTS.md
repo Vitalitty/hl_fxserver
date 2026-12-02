@@ -10,11 +10,10 @@ Maintain a self-contained Docker image repository for the Linux FXServer artifac
 - Read the `latest` and `recommended` versions from the embedded Next.js
   `legacy.latest.linux` and `legacy.recommended.linux` channel data used by the
   page's Update Branch selector.
-- Accept only archive URLs whose final path is
-  `<numeric-build>-<40-hex-commit>/fx.tar.xz` under
-  `https://runtime.fivem.net/artifacts/fivem/build_proot_linux/master/`.
-- Require each displayed `build <number>` subtitle to match the build number in
-  its validated archive URL.
+- Accept only archive URLs whose final path is `<UUID>/fx.tar.xz` under
+  `https://cfx-downloads.akamaized.net/prod/`.
+- Derive each version from its displayed `build <number>` subtitle after
+  validating the corresponding archive URL.
 - Derive `latest` from the greatest numeric build in the latest channel and
   derive `recommended` independently from the recommended channel.
 - Missing or inconsistent `latest` or `recommended` data is an error and must
@@ -57,7 +56,7 @@ Maintain a self-contained Docker image repository for the Linux FXServer artifac
 - Include fixture-based tests covering:
   - separate latest and recommended builds;
   - malformed or foreign artifact links;
-  - a displayed build number that does not match its archive URL;
+  - a missing or malformed displayed build number;
   - failure when required channels are missing.
 - Test build-matrix selection, numeric recommended tags, full forced
   publication, and deduplication when channels share an artifact.

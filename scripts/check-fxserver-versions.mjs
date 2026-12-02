@@ -10,9 +10,10 @@ export const DEFAULT_ARTIFACTS_URL =
   'https://docs.fivem.net/docs/server-download/?platform=legacy&os=linux';
 
 export const FXSERVER_ARCHIVES_URL =
-  'https://runtime.fivem.net/artifacts/fivem/build_proot_linux/master/';
+  'https://cfx-downloads.akamaized.net/prod/';
 
-const ARCHIVE_PATH_PATTERN = /\/(\d+)-([0-9a-f]{40})\/fx\.tar\.xz$/i;
+const ARCHIVE_PATH_PATTERN =
+  /^\/prod\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\/fx\.tar\.xz$/i;
 const BUILD_SUBTITLE_PATTERN = /^build\s+(\d+)$/i;
 
 function readAttribute(attributes, name) {
@@ -34,20 +35,14 @@ function artifactFromDownloadUrl(rawUrl) {
 
   if (
     url.origin !== archiveBase.origin ||
-    !url.pathname.startsWith(archiveBase.pathname)
+    !ARCHIVE_PATH_PATTERN.test(url.pathname) ||
+    url.search ||
+    url.hash
   ) {
     return null;
   }
 
-  const match = url.pathname.match(ARCHIVE_PATH_PATTERN);
-  if (!match) {
-    return null;
-  }
-
-  return {
-    version: match[1],
-    url: url.href,
-  };
+  return url.href;
 }
 
 function artifactFromEntry(entry, channel) {
@@ -55,8 +50,8 @@ function artifactFromEntry(entry, channel) {
     return null;
   }
 
-  const artifact = artifactFromDownloadUrl(entry.downloadURL);
-  if (!artifact) {
+  const url = artifactFromDownloadUrl(entry.downloadURL);
+  if (!url) {
     return null;
   }
 
@@ -67,13 +62,10 @@ function artifactFromEntry(entry, channel) {
   if (!subtitle) {
     throw new Error(`${channel} artifact does not have a numeric build subtitle`);
   }
-  if (subtitle[1] !== artifact.version) {
-    throw new Error(
-      `${channel} build subtitle ${subtitle[1]} does not match archive build ${artifact.version}`,
-    );
-  }
-
-  return artifact;
+  return {
+    version: subtitle[1],
+    url,
+  };
 }
 
 function addArchive(archivesByVersion, artifact) {
