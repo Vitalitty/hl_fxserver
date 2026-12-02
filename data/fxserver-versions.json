@@ -2,10 +2,10 @@
   "source": "https://docs.fivem.net/docs/server-download/?platform=legacy&os=linux",
   "latest": {
     "version": "38781",
-    "url": "https://runtime.fivem.net/artifacts/fivem/build_proot_linux/master/38781-8cbec36a01aedf659430869cddaee6ac1c949d08/fx.tar.xz"
+    "url": "https://cfx-downloads.akamaized.net/prod/01a23106-6b53-78ac-9777-6af1653c9844/fx.tar.xz"
   },
   "recommended": {
     "version": "38435",
-    "url": "https://runtime.fivem.net/artifacts/fivem/build_proot_linux/master/38435-5c3065c261fb3ba82032fee6803f247198fec221/fx.tar.xz"
+    "url": "https://cfx-downloads.akamaized.net/prod/01a23105-a67f-78e3-9b08-b9484342f464/fx.tar.xz"
   }
 }

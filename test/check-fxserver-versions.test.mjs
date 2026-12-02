@@ -10,15 +10,13 @@ import {
 
 const source =
   'https://docs.fivem.net/docs/server-download/?platform=legacy&os=linux';
-const archives =
-  'https://runtime.fivem.net/artifacts/fivem/build_proot_linux/master/';
-const hash = (character) => character.repeat(40);
-const archiveUrl = (version, character) =>
-  `${archives}${version}-${hash(character)}/fx.tar.xz`;
+const archives = 'https://cfx-downloads.akamaized.net/prod/';
+const archiveUrl = (character) =>
+  `${archives}01a23106-6b53-78ac-9777-${character.repeat(12)}/fx.tar.xz`;
 const entry = (version, character) => ({
   displayName: 'fx.tar.xz',
   subtitle: `build ${version}`,
-  downloadURL: archiveUrl(version, character),
+  downloadURL: archiveUrl(character),
 });
 const page = ({ latest = [], recommended = [] }) =>
   `<script id="__NEXT_DATA__" type="application/json">${JSON.stringify({
@@ -43,26 +41,26 @@ test('reads latest and recommended from the Server Download page data', () => {
     source,
     latest: {
       version: '35945',
-      url: archiveUrl('35945', 'c'),
+      url: archiveUrl('c'),
     },
     recommended: {
       version: '35245',
-      url: archiveUrl('35245', 'b'),
+      url: archiveUrl('b'),
     },
   });
 });
 
-test('rejects a displayed build number that does not match its archive URL', () => {
-  const mismatched = entry('500', 'a');
-  mismatched.subtitle = 'build 501';
+test('rejects a malformed displayed build number', () => {
+  const malformed = entry('500', 'a');
+  malformed.subtitle = 'release 500';
 
   assert.throws(
     () =>
       parseServerDownloadPage(
-        page({ latest: [mismatched], recommended: [entry('400', 'b')] }),
+        page({ latest: [malformed], recommended: [entry('400', 'b')] }),
         source,
       ),
-    /subtitle 501 does not match archive build 500/,
+    /does not have a numeric build subtitle/,
   );
 });
 
@@ -81,8 +79,8 @@ test('fails safely when either required channel is missing', () => {
 test('compares channels and rewrites the pinned Docker argument', () => {
   const state = {
     source,
-    latest: { version: '2', url: archiveUrl('2', 'a') },
-    recommended: { version: '1', url: archiveUrl('1', 'b') },
+    latest: { version: '2', url: archiveUrl('a') },
+    recommended: { version: '1', url: archiveUrl('b') },
   };
 
   assert.deepEqual(compareStates(state, structuredClone(state)), {

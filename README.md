@@ -79,7 +79,7 @@ To build a particular artifact instead of the pinned latest URL:
 
 ```console
 docker build \
-  --build-arg FXSERVER_ARTIFACT_URL=https://runtime.fivem.net/artifacts/fivem/build_proot_linux/master/<build>/fx.tar.xz \
+  --build-arg FXSERVER_ARTIFACT_URL=https://cfx-downloads.akamaized.net/prod/<artifact-uuid>/fx.tar.xz \
   -t hl-fxserver .
 ```
 
