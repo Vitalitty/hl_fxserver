@@ -1,6 +1,6 @@
 FROM alpine:3.24 AS download
 
-ARG FXSERVER_ARTIFACT_URL=https://cfx-downloads.akamaized.net/prod/01a2500a-97d1-797b-852c-e6b924a6a8c2/fx.tar.xz
+ARG FXSERVER_ARTIFACT_URL=https://cfx-downloads.akamaized.net/prod/01a251a2-373c-7d07-8db6-233630db2c91/fx.tar.xz
 
 RUN apk add --no-cache ca-certificates curl tar xz
 SHELL ["/bin/ash", "-eo", "pipefail", "-c"]
